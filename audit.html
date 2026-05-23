@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Compliance & MiCA Audit Dashboard</title>
+    <meta name="description" content="Audit token models, distribution mechanics, and governance against SEC Howey Test, EU MiCA guidelines, and general decentralization metrics.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="dark-theme">
+    <div class="glow-bg"></div>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+                    <i class="fa-solid fa-scale-balanced logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>MICA & SEC</h1>
+                        <span>Regulatory Audit Officer</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="header-nav" style="display: flex; align-items: center; gap: 16px;">
+                <a href="index.html" style="color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500;" onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--text-secondary)'">Home</a>
+                <a href="https://swarms.world" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-globe"></i> Swarms Marketplace
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="dashboard-grid">
+            <!-- Left Side: Audit Form & Templates -->
+            <section class="panel-left">
+                <div class="glass-card main-form-card">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-clipboard-question icon-blue"></i> Audit Parameters</h2>
+                        <span class="badge">SEC & MiCA Framework</span>
+                    </div>
+
+                    <!-- Quick Templates -->
+                    <div class="templates-section">
+                        <span class="section-label">Quick Fill Demo Templates:</span>
+                        <div class="template-buttons">
+                            <button class="btn btn-xs btn-outline" id="tpl-utility">
+                                <i class="fa-solid fa-microchip"></i> Utility Token
+                            </button>
+                            <button class="btn btn-xs btn-outline" id="tpl-defi">
+                                <i class="fa-solid fa-coins"></i> Yield-Sharing DeFi
+                            </button>
+                            <button class="btn btn-xs btn-outline" id="tpl-stable">
+                                <i class="fa-solid fa-building-columns"></i> Stablecoin (MiCA EMT)
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="audit-form" class="audit-form">
+                        <!-- Basic Info Row -->
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="token-name">Token Name & Symbol</label>
+                                <input type="text" id="token-name" class="form-control" placeholder="e.g. Apex Protocol (APX)" required>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="blockchain">Blockchain Network</label>
+                                <input type="text" id="blockchain" class="form-control" placeholder="e.g. Solana, Ethereum" required>
+                            </div>
+                        </div>
+
+                        <!-- Distribution Details -->
+                        <div class="form-section-title">Token Distribution (%)</div>
+                        <div class="form-row">
+                            <div class="form-group col-4">
+                                <label for="dist-sale">Public Sale / Pre-sale</label>
+                                <div class="input-suffix">
+                                    <input type="number" id="dist-sale" class="form-control" min="0" max="100" placeholder="50" required>
+                                    <span class="suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="dist-team">Team & Advisors</label>
+                                <div class="input-suffix">
+                                    <input type="number" id="dist-team" class="form-control" min="0" max="100" placeholder="20" required>
+                                    <span class="suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="form-group col-4">
+                                <label for="dist-treasury">Treasury / Ecosystem</label>
+                                <div class="input-suffix">
+                                    <input type="number" id="dist-treasury" class="form-control" min="0" max="100" placeholder="30" required>
+                                    <span class="suffix">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vesting">Vesting & Lockups (Team / Backers)</label>
+                            <input type="text" id="vesting" class="form-control" placeholder="e.g. Team: 1 year cliff, 3 years linear vesting. VCs: 6 months lockup." required>
+                        </div>
+
+                        <!-- Utilities & Economics -->
+                        <div class="form-section-title">Tokenomics & Utility</div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="staking">Staking Mechanics</label>
+                                <input type="text" id="staking" class="form-control" placeholder="e.g. Staking yields 12% APY funded via token inflation" required>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="buybacks">Buybacks / Burn / Profit Sharing</label>
+                                <input type="text" id="buybacks" class="form-control" placeholder="e.g. 20% of protocol fee revenue used for monthly buybacks & burns" required>
+                            </div>
+                        </div>
+
+                        <!-- Governance & Control -->
+                        <div class="form-section-title">Decentralization & Governance</div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label for="upgrade-rights">Smart Contract Upgrade Control</label>
+                                <input type="text" id="upgrade-rights" class="form-control" placeholder="e.g. Multi-sig of founders holds proxy keys / DAO voting control" required>
+                            </div>
+                            <div class="form-group col-6">
+                                <label for="open-source">Client Open Source & Nodes</label>
+                                <input type="text" id="open-source" class="form-control" placeholder="e.g. Fully open source, 120 independent node operators run clients" required>
+                            </div>
+                        </div>
+
+                        <!-- Marketing Claims -->
+                        <div class="form-group">
+                            <label for="marketing">Marketing Focus & Public pitch</label>
+                            <textarea id="marketing" class="form-control" rows="3" placeholder="e.g. 'Stake APX to build passive yield loops and capture revenue as APX increases in value due to scarce supply.'" required></textarea>
+                        </div>
+
+                        <button type="submit" id="btn-run-audit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fa-solid fa-shield-halved"></i> Run Regulatory Compliance Audit
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Side: Results & Analysis Output -->
+            <section class="panel-right">
+                <!-- Welcome/State 1: Empty state -->
+                <div id="state-empty" class="glass-card flex-center fill-height empty-state-card">
+                    <div class="text-center">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-gavel"></i>
+                        </div>
+                        <h3>Compliance Audit Pending</h3>
+                        <p>Fill out the token parameters on the left and run a comprehensive regulatory risk simulation. The audit is processed on the backend using the configured environment credentials.</p>
+                    </div>
+                </div>
+
+                <!-- State 2: Loading State -->
+                <div id="state-loading" class="glass-card flex-center fill-height hidden">
+                    <div class="text-center loader-container">
+                        <div class="spinner">
+                            <div class="spinner-inner"></div>
+                        </div>
+                        <h3 id="loader-title">Initiating Audit</h3>
+                        <p id="loader-description">Preparing parameters for the compliance analysis engine...</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="audit-progress"></div>
+                        </div>
+                        <div class="loader-steps">
+                            <div class="loader-step active" id="step-0"><i class="fa-solid fa-circle-notch fa-spin"></i> Organizing Data</div>
+                            <div class="loader-step" id="step-1"><i class="fa-regular fa-circle"></i> Evaluating US Howey Test (SEC)</div>
+                            <div class="loader-step" id="step-2"><i class="fa-regular fa-circle"></i> Analyzing EU MiCA Category & Requirements</div>
+                            <div class="loader-step" id="step-3"><i class="fa-regular fa-circle"></i> Assessing Nakamoto & Decentralization Scores</div>
+                            <div class="loader-step" id="step-4"><i class="fa-regular fa-circle"></i> Compiling Verdict & Remediation Plan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- State 3: Results Display -->
+                <div id="state-results" class="glass-card results-card hidden">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-square-poll-vertical icon-green"></i> Audit Report</h2>
+                        <button id="btn-export" class="btn btn-xs btn-outline">
+                            <i class="fa-solid fa-download"></i> Export Markdown
+                        </button>
+                    </div>
+
+                    <!-- Visual Summary Panel -->
+                    <div class="scorecard-container">
+                        <!-- Score Radial Gauge -->
+                        <div class="score-widget">
+                            <div class="radial-progress">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="bg" cx="50" cy="50" r="40"></circle>
+                                    <circle class="progress-indicator" id="gauge-circle" cx="50" cy="50" r="40"></circle>
+                                </svg>
+                                <div class="number">
+                                    <span id="gauge-score">85</span>
+                                    <span class="subtext">/ 100</span>
+                                </div>
+                            </div>
+                            <div class="widget-label">Compliance Score</div>
+                        </div>
+
+                        <!-- Risk Rating Badge -->
+                        <div class="rating-widget" id="verdict-card">
+                            <div class="rating-badge-lg" id="verdict-badge">MEDIUM RISK</div>
+                            <div class="verdict-label">Regulatory Risk Verdict</div>
+                            <div class="verdict-meta">
+                                <span>SEC Howey: <strong id="howey-val">45/100</strong></span>
+                                <span>Decentralization: <strong id="dec-val">6/10</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Meters -->
+                    <div class="breakdown-container">
+                        <div class="meter-group">
+                            <div class="meter-labels">
+                                <span>SEC Security Classification Risk</span>
+                                <span id="label-howey">High Risk (75/100)</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill bg-red" id="fill-howey" style="width: 75%"></div>
+                            </div>
+                        </div>
+
+                        <div class="meter-group">
+                            <div class="meter-labels">
+                                <span>European MiCA Alignment</span>
+                                <span id="label-mica">Medium Risk</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill bg-yellow" id="fill-mica" style="width: 50%"></div>
+                            </div>
+                        </div>
+
+                        <div class="meter-group">
+                            <div class="meter-labels">
+                                <span>Decentralization Metric</span>
+                                <span id="label-decentralization">7/10 (Sufficient)</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill bg-green" id="fill-decentralization" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Markdown Report Render -->
+                    <div class="report-content-wrapper">
+                        <div class="report-tabs">
+                            <button class="tab-btn active" data-tab="rendered">Rendered Report</button>
+                            <button class="tab-btn" data-tab="raw">Raw Markdown</button>
+                        </div>
+                        
+                        <div class="tab-content active" id="tab-rendered">
+                            <div class="markdown-body" id="rendered-report">
+                                <!-- Rendered Markdown will go here -->
+                            </div>
+                        </div>
+                        <div class="tab-content" id="tab-raw">
+                            <textarea id="raw-report-text" readonly class="form-control raw-textarea"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Crypto Regulatory Compliance & MiCA Audit Officer. Developed using <a href="https://github.com/kyegomez/swarms" target="_blank">Swarms SDK</a>. Ticker: <strong>$CCA</strong></p>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

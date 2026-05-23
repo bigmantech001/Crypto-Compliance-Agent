@@ -1,0 +1,5 @@
+.env
+__pycache__/
+server_error.log
+*.pyc
+audit_report.md
